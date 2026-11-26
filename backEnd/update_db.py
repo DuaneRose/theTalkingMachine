@@ -9,7 +9,7 @@ storage = Path(__file__).parent.parent.joinpath("db", "storage")
 vector_db = Path(__file__).parent.parent.joinpath("db", "vector_db", "vec_db.JSON")
 splitter = RecursiveCharacterTextSplitter.from_tiktoken_encoder(
     encoding_name="o200k_base",
-    chunk_size=50, #tokens
+    chunk_size=200, #tokens
     chunk_overlap=50, #tokens
 )
 
