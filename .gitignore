@@ -2,3 +2,6 @@ backEnd/.git.backup/
 backEnd/venv/
 backEnd/.venv/
 backEnd/context.json
+backEnd/__pycache__
+db/storage/
+db/vector_db/vec_db.JSON

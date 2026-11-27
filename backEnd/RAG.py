@@ -1,5 +1,0 @@
-#add file
-
-#cleardb
-
-#search
