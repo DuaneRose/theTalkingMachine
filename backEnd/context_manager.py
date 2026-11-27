@@ -1,10 +1,9 @@
 import json
 import threading
 from ollama import chat
+import os
+file = os.path.join(os.path.dirname(os.path.abspath(__file__)), "context.json")
 context_lock = threading.Lock()
-
-
-file = "/Users/duanegennaro/theTalkingMachine/backEnd/context.json"
 
 def get_context():
     try:
