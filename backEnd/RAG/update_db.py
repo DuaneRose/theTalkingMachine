@@ -1,4 +1,4 @@
-from embed import embed
+from .embed import embed
 from pathlib import Path
 from pypdf import PdfReader
 from langchain_text_splitters import RecursiveCharacterTextSplitter
@@ -62,5 +62,3 @@ def delete_file(file_name):
 
     with open(vector_db, "w", encoding="utf-8") as file:
         json.dump(vec_db, file, indent=2) 
-
-add_file("sotr.pdf")

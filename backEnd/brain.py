@@ -10,7 +10,7 @@ def communicate(text):
         "conversation": []
     }
 
-    user_text = text[:-25] if len(text) > 25 else text
+    user_text = text
 
     messages = [
         {
@@ -55,8 +55,6 @@ def communicate(text):
     )
 
     response_text = ""
-
-    print_blue(messages)
 
     for chunk in stream:
         piece = chunk.message.content

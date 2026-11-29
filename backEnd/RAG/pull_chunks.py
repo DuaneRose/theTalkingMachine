@@ -3,9 +3,11 @@ from pathlib import Path
 import numpy as np
 from numpy.linalg import norm
 import json
+from datetime import datetime
 
 # vector database
 vector_db = Path(__file__).parent.parent.parent.joinpath("db", "vector_db", "vec_db.JSON")
+RAG_History = Path(__file__).parent.parent.parent.joinpath("db", "history", "RAG_history.JSON")
 
 pool_size = 50 #how large of a pool do you want
 
@@ -20,7 +22,6 @@ def dot_product(q_vec, c_vec):
 def find_place(score, pool_of_closest_chunks):
     for index, chunks, in enumerate(pool_of_closest_chunks):
         if(chunks["score"] < score):
-            print(f"insert index: {index}")
             return index
     return -1
 
@@ -59,7 +60,38 @@ def pull_closest_chunks(query, numeber_chunks_to_return=pool_size):
             furthest_score = score
             pool_of_closest_chunks.append(chunk)
 
-        if len(chunk) > pool_size:
+        if len(pool_of_closest_chunks) > pool_size:
                 pool_of_closest_chunks.pop()
 
+    # add top number_chunks_to_return to the RAG history
+    data = {
+        "query": query,
+        "timestamp" : datetime.now().isoformat(),
+        "results": []
+    }
+
+    for number, chunk in enumerate(pool_of_closest_chunks[:numeber_chunks_to_return]):
+        chunk_data = {
+            "rank": number + 1,
+            "file_name": chunk["metadata"]["file"],
+            "score" : chunk["score"],
+            "text" : chunk["text"]
+        }
+
+        data["results"].append(chunk_data)
+
+    with open(RAG_History, "r", encoding="utf-8") as file:
+        RAG_hs = json.load(file)
+        
+    RAG_hs["list"].append(data)  
+
+    with open(RAG_History, "w", encoding="utf-8") as file:
+        json.dump(RAG_hs, file, indent=2) 
+
     return pool_of_closest_chunks[:numeber_chunks_to_return]
+
+question = "why is president snow so evil?"
+pull_closest_chunks(question, 10)
+
+question = "why is there no real victors in the hunger games ?"
+pull_closest_chunks(question, 10)
