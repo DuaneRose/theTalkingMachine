@@ -13,7 +13,7 @@ from datetime import datetime
 WHISPER_MODEL = "mlx-community/whisper-tiny.en-mlx"
 user_words = ""
 done = False
-SAMPLE_RATE = 16000
+SAMPLE_RATE = 6000 # 16000
 CHUNK_SIZE = 512
 r = sr.Recognizer()
 r.pause_threshold = 0.6

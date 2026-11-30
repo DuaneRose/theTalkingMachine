@@ -5,5 +5,5 @@ backEnd/context.json
 backEnd/__pycache__
 db/storage/
 db/vector_db/vec_db.JSON
-db/history/context.json
-db/history/RAG_history.json
+db/history/context.JSON
+db/history/RAG_history.JSON

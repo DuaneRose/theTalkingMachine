@@ -27,7 +27,6 @@ from pool import get_query, delete_query
 from brain import communicate
 from print_color import print_green
 
-
 done = False
 
 text_q = queue.Queue()
@@ -168,6 +167,8 @@ def main():
 
         # Stop the GUI microphone visualizer
         app.destroy()
+
+        #turn off audio buss
 
     # Handle the macOS window close button
     app.protocol(
